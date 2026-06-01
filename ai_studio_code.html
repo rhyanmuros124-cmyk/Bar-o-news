@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Barão News | C.E. Barão do Rio Branco</title>
+    <style>
+        :root {
+            /* Azul inspirado na fachada do colégio */
+            --primary-color: #1e4b8d; 
+            --secondary-color: #ce1212; 
+            --text-color: #2c3e50;
+            --light-bg: #f8f9fa;
+            --white: #ffffff;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Arial, sans-serif; }
+
+        body { background-color: var(--light-bg); color: var(--text-color); line-height: 1.6; }
+
+        /* Cabeçalho */
+        header {
+            background-color: var(--white);
+            border-bottom: 5px solid var(--primary-color);
+            padding: 25px 0;
+        }
+
+        .header-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .school-logo {
+            height: 130px;
+            width: auto;
+            filter: drop-shadow(2px 2px 5px rgba(0,0,0,0.1));
+        }
+
+        .logo-area h1 {
+            font-family: 'Georgia', serif;
+            font-size: 3.8rem;
+            color: var(--primary-color);
+            text-transform: uppercase;
+            letter-spacing: -1px;
+            line-height: 0.9;
+        }
+
+        .logo-area p {
+            font-size: 1.2rem;
+            color: #555;
+            margin-top: 8px;
+            font-weight: 300;
+        }
+
+        .date-bar {
+            text-align: center;
+            border-top: 1px solid #eee;
+            border-bottom: 1px solid #eee;
+            margin-top: 20px;
+            padding: 8px 0;
+            font-size: 0.9rem;
+            background-color: #fff;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Navegação */
+        nav { background-color: var(--primary-color); position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 10px rgba(0,0,0,0.2); }
+        nav ul { display: flex; justify-content: center; list-style: none; }
+        nav ul li a { color: white; text-decoration: none; padding: 15px 25px; display: block; font-weight: bold; transition: 0.3s; }
+        nav ul li a:hover { background-color: #143668; text-decoration: underline; }
+
+        /* Container Principal */
+        .container { max-width: 1200px; margin: 30px auto; padding: 0 20px; display: grid; grid-template-columns: 3fr 1fr; gap: 30px; }
+
+        /* Notícia em Destaque (A FOTO DO COLÉGIO) */
+        .hero-news { 
+            background-color: var(--white); 
+            margin-bottom: 30px; 
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        
+        .hero-image-container {
+            position: relative;
+            width: 100%;
+            height: 500px;
+            overflow: hidden;
+        }
+
+        .hero-news img { 
+            width: 100%; 
+            height: 100%; 
+            object-fit: cover; 
+            transition: transform 0.5s;
+        }
+        
+        .hero-news:hover img { transform: scale(1.02); }
+
+        .hero-content { padding: 30px; }
+        .hero-content h2 { font-family: 'Georgia', serif; font-size: 2.5rem; margin: 15px 0; color: var(--primary-color); line-height: 1.2; }
+        
+        .category-tag { 
+            background-color: var(--secondary-color); 
+            color: white; 
+            padding: 5px 15px; 
+            font-size: 0.75rem; 
+            text-transform: uppercase; 
+            font-weight: bold;
+            border-radius: 2px;
+        }
+
+        /* Sidebar */
+        aside { background-color: #fff; padding: 25px; border-left: 1px solid #ddd; height: fit-content; }
+        aside h3 { border-bottom: 3px solid var(--primary-color); margin-bottom: 20px; padding-bottom: 10px; color: var(--primary-color); }
+        .event-item { margin-bottom: 20px; font-size: 0.95rem; }
+        .event-date { color: var(--secondary-color); font-weight: bold; display: block; }
+
+        footer { background-color: var(--primary-color); color: white; text-align: center; padding: 40px 0; margin-top: 50px; }
+
+        /* Responsividade */
+        @media (max-width: 900px) {
+            .header-container { flex-direction: column; text-align: center; }
+            .container { grid-template-columns: 1fr; }
+            .hero-image-container { height: 300px; }
+            .logo-area h1 { font-size: 2.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-container">
+            <!-- Seu Brasão -->
+            <img src="brasao.jpg" alt="Brasão do Colégio" class="school-logo">
+            
+            <div class="logo-area">
+                <h1>Barão News</h1>
+                <p>Informativo Oficial do C.E. Barão do Rio Branco</p>
+            </div>
+        </div>
+        <div class="date-bar">
+            <span id="current-date"></span> | Rio de Janeiro
+        </div>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="#">INÍCIO</a></li>
+            <li><a href="#">NOSSA ESCOLA</a></li>
+            <li><a href="#">PROJETOS</a></li>
+            <li><a href="#">ESPORTES</a></li>
+            <li><a href="#">CONTATO</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <main>
+            <!-- DESTAQUE COM A FOTO DA FACHADA -->
+            <article class="hero-news">
+                <div class="hero-image-container">
+                    <img src="colegio.jpg" alt="Fachada do Colégio Barão do Rio Branco">
+                </div>
+                <div class="hero-content">
+                    <span class="category-tag">Destaque</span>
+                    <h2>Tradição e História: Conheça o novo portal de notícias do Barão</h2>
+                    <p>O C.E. Barão do Rio Branco lança hoje seu canal oficial de comunicação digital. O objetivo é integrar alunos, professores e a comunidade escolar através de matérias produzidas pelos próprios estudantes.</p>
+                    <br>
+                    <a href="#" style="color: var(--secondary-color); font-weight: bold; text-decoration: none;">Leia a matéria completa →</a>
+                </div>
+            </article>
+
+            <!-- Outras notícias menores aqui -->
+        </main>
+
+        <aside>
+            <h3>AGENDA</h3>
+            <div class="event-item">
+                <span class="event-date">10 de Outubro</span>
+                <p>Conselho de Classe (Sem aula para alunos)</p>
+            </div>
+            <div class="event-item">
+                <span class="event-date">15 de Outubro</span>
+                <p>Dia dos Professores - Recesso Escolar</p>
+            </div>
+            <div class="event-item">
+                <span class="event-date">22 de Outubro</span>
+                <p>Início das Inscrições para a Gincana Cultural</p>
+            </div>
+            
+            <div style="background: #f0f0f0; padding: 15px; margin-top: 30px; border-radius: 5px;">
+                <h4>MURAL</h4>
+                <p style="font-size: 0.85rem; font-style: italic;">"A educação é o passaporte para o futuro."</p>
+            </div>
+        </aside>
+    </div>
+
+    <footer>
+        <p><strong>C.E. Barão do Rio Branco</strong></p>
+        <p>Desenvolvido pelo Grêmio Estudantil | 2023</p>
+    </footer>
+
+    <script>
+        const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+        document.getElementById('current-date').textContent = new Date().toLocaleDateString('pt-BR', options);
+    </script>
+</body>
+</html>
